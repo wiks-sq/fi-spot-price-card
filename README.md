@@ -18,3 +18,6 @@ title: Pörssisähkö
 # entity: sensor.nordpool_kwh_fi_eur_3_10_0255
 ```
 Prices in c/kWh incl. VAT. With `entity`, the card shows the sensor's values (its VAT and additional-cost settings apply; EUR-style units are converted to cents). Related: [Obsidian plugin](https://github.com/wiks-sq/obsidian-fi-spot-price), [ntfy alerts](https://github.com/wiks-sq/sahko-ntfy). MIT.
+
+## Support
+The card is free. If it helps you, a ⭐ on this repo helps other Home Assistant users find it. To support the work financially, you can buy my [Finnish Validators API Pro](https://saarinen7.gumroad.com/l/mghikt) (a paid developer API, a separate product).
