@@ -14,5 +14,7 @@ hours: 3        # cheapest window length
 cheap: 5        # green below (c/kWh)
 expensive: 15   # red above
 title: Pörssisähkö
+# optional: read a custom-components/nordpool sensor instead of spot-hinta.fi
+# entity: sensor.nordpool_kwh_fi_eur_3_10_0255
 ```
-Prices in c/kWh incl. VAT. Related: [Obsidian plugin](https://github.com/wiks-sq/obsidian-fi-spot-price), [ntfy alerts](https://github.com/wiks-sq/sahko-ntfy). MIT.
+Prices in c/kWh incl. VAT. With `entity`, the card shows the sensor's values (its VAT and additional-cost settings apply; EUR-style units are converted to cents). Related: [Obsidian plugin](https://github.com/wiks-sq/obsidian-fi-spot-price), [ntfy alerts](https://github.com/wiks-sq/sahko-ntfy). MIT.

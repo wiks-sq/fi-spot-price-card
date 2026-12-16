@@ -15,9 +15,33 @@ class FiSpotPriceCard extends HTMLElement {
     this._t = setInterval(() => this._load(), this._c.refresh_minutes * 60000);
   }
   disconnectedCallback() { clearInterval(this._t); }
+  set hass(h) {
+    this._hass = h;
+    if (!this._c || !this._c.entity) return;
+    const st = h.states[this._c.entity];
+    if (st !== this._st) { this._st = st; this._load(); }
+  }
   getCardSize() { return 3; }
   static getStubConfig() { return { hours: 3 }; }
+  // prices from a custom-components/nordpool sensor, normalised to c/kWh
+  _fromNordpool() {
+    const st = this._hass && this._hass.states[this._c.entity];
+    if (!st) return null;
+    const a = st.attributes;
+    const k = (a.price_in_cents ? 1 : 100) * ({ MWh: 0.001, Wh: 1000 }[a.unit] || 1); // to cents per kWh
+    return [...(a.raw_today || []), ...(a.raw_tomorrow || [])]
+      .filter((p) => p.value != null)
+      .map((p) => ({ v: p.value * k, s: Date.parse(p.start), e: Date.parse(p.end) }))
+      .sort((x, y) => x.s - y.s);
+  }
   async _load() {
+    if (this._c.entity) {
+      const p = this._fromNordpool();
+      if (p === null && !this._hass) return this._render();
+      this._prices = p || [];
+      this._err = !this._prices.length;
+      return this._render();
+    }
     try {
       const r = await fetch(API);
       if (!r.ok) throw new Error(r.status);
