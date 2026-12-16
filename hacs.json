@@ -1,1 +1,6 @@
-{ "name": "Finnish Spot Price Card", "render_readme": true, "filename": "fi-spot-price-card.js" }
+{
+  "name": "Finnish Spot Price Card",
+  "render_readme": true,
+  "filename": "fi-spot-price-card.js",
+  "country": "FI"
+}
