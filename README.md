@@ -23,3 +23,7 @@ Prices in c/kWh incl. VAT. With `entity`, the card shows the sensor's values (it
 The card is free. If it helps you, a ⭐ on this repo helps other Home Assistant users find it. To support the work financially, you can buy my [Finnish Validators API Pro](https://saarinen7.gumroad.com/l/mghikt) (a paid developer API, a separate product).
 
 Telegram: [Pörssisähkö-botti](https://t.me/porssisahko_hinta_bot) — free Finnish spot price alerts (today/tomorrow, cheapest hours, your own price threshold).
+
+---
+
+Free and open source. If it saves you time, you can [buy me a coffee](https://buymeacoffee.com/wikssq) ☕
