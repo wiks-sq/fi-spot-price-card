@@ -1,11 +1,15 @@
-# Finnish Spot Price Card (Home Assistant)
+# Finnish Spot Price Card: pörssisähkö (porssisahko) for Home Assistant
 
 ![Card preview](preview.png)
 
-Lovelace card showing the current Finnish electricity spot price (pörssisähkö), a bar chart of the next 24 hours and the **cheapest N-hour window** — handy for scheduling sauna, EV charging or the dishwasher. No integration, no account, no API key (data: [spot-hinta.fi](https://spot-hinta.fi)).
+A free Home Assistant dashboard card for the Finnish spot electricity price. Available in HACS. This Lovelace card shows the current Finnish electricity spot price (pörssisähkö), a bar chart of the next 24 hours and the **cheapest N-hour window** — handy for scheduling sauna, EV charging or the dishwasher. No integration, no account, no API key (data: [spot-hinta.fi](https://spot-hinta.fi)).
 
 ## Install (HACS)
-HACS → Frontend → ⋮ → Custom repositories → add this repo, category *Dashboard* → install.
+1. Open HACS and search for **Finnish Spot Price Card** (or `porssisahko`).
+2. Open the card and select **Download**, then reload the browser.
+3. On your dashboard, add a *Manual* card with the YAML below.
+
+Not in the search results yet? HACS refreshes its store list on a schedule. Until then: HACS → ⋮ → *Custom repositories* → `https://github.com/wiks-sq/fi-spot-price-card`, type *Dashboard*.
 
 ## Use
 ```yaml
