@@ -10,11 +10,20 @@ class FiSpotPriceCard extends HTMLElement {
     if (!this.shadowRoot) this.attachShadow({ mode: "open" });
     this._prices = this._prices || [];
     this._render();
-    this._load();
-    clearInterval(this._t);
-    this._t = setInterval(() => this._load(), this._c.refresh_minutes * 60000);
+    if (this.isConnected) this._start(); // otherwise connectedCallback does it
   }
+  // Home Assistant reuses the element when you leave a view and come back, without calling setConfig again
+  connectedCallback() { if (this._c) this._start(); }
   disconnectedCallback() { clearInterval(this._t); }
+  _start() {
+    clearInterval(this._t);
+    this._load();
+    // redraw every minute so "now" follows the 15-minute price periods; reload every refresh_minutes
+    this._t = setInterval(() => {
+      if (Date.now() - this._at < this._c.refresh_minutes * 60000) this._render();
+      else this._load();
+    }, 60000);
+  }
   set hass(h) {
     this._hass = h;
     if (!this._c || !this._c.entity) return;
@@ -35,7 +44,9 @@ class FiSpotPriceCard extends HTMLElement {
       .sort((x, y) => x.s - y.s);
   }
   async _load() {
-    if (this._c.entity) {
+    const c = this._c;
+    this._at = Date.now();
+    if (c.entity) {
       const p = this._fromNordpool();
       if (p === null && !this._hass) return this._render();
       this._prices = p || [];
@@ -45,11 +56,16 @@ class FiSpotPriceCard extends HTMLElement {
     try {
       const r = await fetch(API);
       if (!r.ok) throw new Error(r.status);
-      this._prices = (await r.json())
+      const data = await r.json();
+      if (c !== this._c) return; // config changed meanwhile, its own load is running
+      this._prices = data
         .map((p) => { const t = Date.parse(p.DateTime); return { v: p.PriceWithTax * 100, s: t, e: t + 900000 }; })
         .sort((a, b) => a.s - b.s);
       this._err = false;
-    } catch (e) { this._err = true; }
+    } catch (e) {
+      if (c !== this._c) return;
+      this._err = true;
+    }
     this._render();
   }
   _render() {
